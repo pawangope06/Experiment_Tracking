@@ -1,0 +1,11 @@
+training:
+  test_size: 0.2
+  random_state: 42
+dataset:
+  path: data/raw/california.csv
+model:
+  type: logistic
+  max_iter: 1000
+  penalty: l2
+  solver: lbfgs
+  C: 1.0

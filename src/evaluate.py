@@ -1,20 +1,13 @@
 import numpy as np
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.metrics import accuracy_score, f1_score
 
-def evaluate_regression(y_true, y_pred):
-    
-    mae = mean_absolute_error(y_true, y_pred)
-    mse = mean_squared_error(y_true, y_pred)
-    rmse = np.sqrt(mse)
-    r2 = r2_score(y_true, y_pred)
-    
+def evaluate_classification(y_true, y_pred, average='weighted'):
+    accuracy = accuracy_score(y_true, y_pred)
+    f1 = f1_score(y_true, y_pred, average=average)
+
     metrics = {
-        "MAE": mae,
-        "MSE": mse,
-        "RMSE": rmse,
-        "R2": r2
+        "Accuracy": accuracy,
+        "F1_Score": f1
     }
-    
+
     return metrics
-
-

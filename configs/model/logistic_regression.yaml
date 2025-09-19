@@ -1,0 +1,8 @@
+
+
+name: logistic_regression
+task: classification
+
+params:
+  max_iter: 200
+  solver: lbfgs

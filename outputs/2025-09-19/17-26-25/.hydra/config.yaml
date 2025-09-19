@@ -1,0 +1,14 @@
+dataset:
+  training:
+    test_size: 0.2
+    random_state: 42
+  path: data/raw/california.csv
+model:
+  name: logistic_regression
+  task: classification
+  params:
+    max_iter: 200
+    solver: lbfgs
+training:
+  test_size: 0.2
+  random_state: 42

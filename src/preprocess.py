@@ -1,23 +1,23 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import StandardScaler, LabelEncoder
 
-def load_and_preprocess(data: pd.DataFrame, test_size=0.2, random_state=42):
+def load_and_preprocess(data: pd.DataFrame,cfg):
+   
+    data = data.copy()
     # Split features and target
-    X = data.iloc[:, :-1]
-    y = data.iloc[:, -1]
-    feature_names = X.columns.tolist()
+    X = data.drop(columns=[cfg.dataset.target])
+    y = data[cfg.dataset.target ]
 
+    
     # Train-test split
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=test_size, random_state=random_state
+        X, y, test_size=cfg.training.test_size, random_state=cfg.training.random_state
     )
 
-    # Standardize
+    # Standardize numeric features
     scaler = StandardScaler()
-    X_train = pd.DataFrame(scaler.fit_transform(X_train), columns=feature_names)
-    X_test = pd.DataFrame(scaler.transform(X_test), columns=feature_names)
+    X_train = scaler.fit_transform(X_train)
+    X_test = scaler.transform(X_test)
 
     return X_train, X_test, y_train, y_test
-
-

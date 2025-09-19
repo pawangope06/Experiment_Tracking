@@ -1,0 +1,12 @@
+model:
+  name: logistic_regression
+  task: classification
+  params:
+    max_iter: 200
+    solver: lbfgs
+dataset:
+  test_size: 0.2
+  random_state: 42
+mlflow:
+  experiment_name: california_experiments
+  tracking_uri: http://127.0.0.1:5000
