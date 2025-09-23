@@ -1,0 +1,4 @@
+[core]
+    remote = myremote
+['remote "myremote"']
+    url = C:\Users\ABC\Desktop\MLTasks\Task3\ml_exp_tracking\backup
